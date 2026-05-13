@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лапки — Груминг для любимцев</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE6;
+  --cream-mid: #EDE5D9;
+  --cream-dark: #DDD0BF;
+  --white: #FFFFFF;
+  --charcoal: #1B1A2E;
+  --charcoal-soft: #2E2D44;
+  --muted: #7C7A94;
+  --muted-light: #B0AEBE;
+  --purple: #6B5FA6;
+  --purple-soft: #8A7DC2;
+  --purple-pale: #EDEAF7;
+  --sand: #C8B8A0;
+  --warm-tan: #A08A6E;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--charcoal);
+  overflow-x:hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 60px;
+  background:rgba(245,239,230,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(200,184,160,.3);
+}
+.nav-logo {
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none; color:var(--charcoal);
+}
+.logo-icon {
+  width:38px; height:38px;
+  background:var(--charcoal);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+.logo-icon svg { width:18px; height:18px; fill:white; }
+.logo-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px; font-weight:600; letter-spacing:-.3px;
+}
+.nav-links {
+  display:flex; gap:36px; list-style:none;
+}
+.nav-links a {
+  text-decoration:none; color:var(--muted);
+  font-size:14px; font-weight:400;
+  transition:color .2s;
+}
+.nav-links a:hover { color:var(--charcoal); }
+.nav-btn {
+  background:var(--charcoal); color:white;
+  padding:10px 24px; border-radius:100px;
+  font-size:13px; font-weight:500;
+  text-decoration:none;
+  transition:background .2s, transform .15s;
+}
+.nav-btn:hover { background:var(--purple); transform:translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height:100vh;
+  padding:120px 60px 80px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--purple-pale); color:var(--purple);
+  padding:6px 16px; border-radius:100px;
+  font-size:13px; font-weight:500;
+  margin-bottom:28px;
+}
+.hero-tag .dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--purple);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.5; transform:scale(.7); }
+}
+.hero-text h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:68px; font-weight:600;
+  line-height:1.05; color:var(--charcoal);
+  margin-bottom:22px;
+}
+.hero-text h1 em {
+  font-style:italic; color:var(--purple);
+}
+.hero-text p {
+  font-size:17px; color:var(--muted);
+  line-height:1.75; max-width:400px;
+  margin-bottom:40px;
+}
+.hero-btns { display:flex; gap:14px; align-items:center; margin-bottom:52px; }
+.btn-dark {
+  background:var(--charcoal); color:white;
+  padding:15px 32px; border-radius:100px;
+  font-size:14px; font-weight:500;
+  text-decoration:none;
+  transition:background .2s, transform .15s;
+}
+.btn-dark:hover { background:var(--purple); transform:translateY(-2px); }
+.btn-ghost {
+  color:var(--charcoal); padding:15px 28px;
+  border-radius:100px; font-size:14px;
+  border:1.5px solid var(--cream-dark);
+  text-decoration:none;
+  transition:border-color .2s, transform .15s;
+}
+.btn-ghost:hover { border-color:var(--charcoal); transform:translateY(-2px); }
+.hero-stats {
+  display:flex; gap:36px;
+}
+.stat-item { }
+.stat-number {
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px; font-weight:700;
+  color:var(--charcoal); display:block;
+  line-height:1;
+}
+.stat-label {
+  font-size:12px; color:var(--muted);
+  margin-top:4px; display:block;
+}
+
+/* ─── PHONES ─── */
+.hero-visual {
+  position:relative;
+  display:flex; justify-content:center; align-items:center;
+  height:580px;
+}
+.phone {
+  width:240px; height:490px;
+  background:white;
+  border-radius:38px;
+  border:9px solid var(--charcoal);
+  position:absolute;
+  overflow:hidden;
+  animation:floatA 6s ease-in-out infinite;
+}
+.phone-main {
+  z-index:3; left:50%; transform:translateX(-55%);
+  box-shadow:0 32px 64px rgba(28,26,46,.18);
+}
+.phone-back {
+  z-index:1; left:50%; transform:translateX(8%);
+  box-shadow:0 24px 48px rgba(28,26,46,.12);
+  animation:floatB 7s ease-in-out infinite;
+  opacity:.92;
+}
+@keyframes floatA {
+  0%,100% { top:10px; }
+  50% { top:28px; }
+}
+@keyframes floatB {
+  0%,100% { top:30px; }
+  50% { top:12px; }
+}
+.phone-notch {
+  width:70px; height:18px;
+  background:var(--charcoal);
+  border-radius:0 0 12px 12px;
+  margin:0 auto;
+}
+.phone-screen { padding:10px 12px; }
+
+/* Main phone – Home screen */
+.phone-header {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:10px;
+}
+.phone-title {
+  font-size:13px; font-weight:500; color:var(--charcoal);
+}
+.phone-bell {
+  width:22px; height:22px; border-radius:50%;
+  background:var(--cream); display:flex; align-items:center; justify-content:center;
+}
+.phone-hero-card {
+  background:var(--cream-mid); border-radius:16px;
+  padding:16px 14px; margin-bottom:10px;
+  position:relative; overflow:hidden;
+  height:130px;
+}
+.phone-hero-card-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px; font-weight:600;
+  color:var(--charcoal); line-height:1.25;
+  max-width:110px;
+}
+.phone-hero-btn {
+  display:inline-block; margin-top:10px;
+  background:var(--charcoal); color:white;
+  padding:5px 12px; border-radius:20px;
+  font-size:9px; font-weight:500;
+}
+.phone-dog-art {
+  position:absolute; right:10px; top:50%;
+  transform:translateY(-50%);
+  width:80px; height:80px;
+}
+.phone-menu-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid var(--cream);
+}
+.phone-menu-left {
+  display:flex; align-items:center; gap:8px;
+}
+.phone-menu-icon {
+  width:28px; height:28px; border-radius:8px;
+  background:var(--cream); display:flex; align-items:center; justify-content:center;
+}
+.phone-menu-text { font-size:9px; font-weight:500; color:var(--charcoal); }
+.phone-menu-sub { font-size:8px; color:var(--muted); }
+.phone-chevron { color:var(--muted-light); font-size:10px; }
+.phone-nav {
+  display:flex; justify-content:space-around; align-items:center;
+  padding:8px 0 4px;
+  border-top:1px solid var(--cream);
+  margin-top:6px;
+}
+.phone-nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+}
+.phone-nav-dot {
+  width:4px; height:4px; border-radius:50%;
+  background:var(--purple);
+}
+.phone-nav-label { font-size:7px; color:var(--muted); }
+.phone-nav-label.active { color:var(--purple); font-weight:500; }
+
+/* Back phone – Services screen */
+.phone-services-list { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+.phone-service-row {
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--cream); border-radius:12px; padding:8px 10px;
+}
+.phone-service-left { display:flex; align-items:center; gap:8px; }
+.phone-service-thumb {
+  width:30px; height:30px; border-radius:10px;
+  background:var(--cream-dark); overflow:hidden;
+}
+.phone-service-name { font-size:9px; font-weight:500; color:var(--charcoal); }
+.phone-service-desc { font-size:7px; color:var(--muted); }
+
+/* ─── DECORATION ─── */
+.blob-bg {
+  position:absolute; border-radius:50%;
+  background:var(--purple-pale);
+  opacity:.55;
+  z-index:0;
+}
+
+/* ─── SERVICES ─── */
+.services {
+  padding:100px 60px;
+  position:relative;
+}
+.section-label {
+  font-size:12px; font-weight:500; letter-spacing:2px;
+  text-transform:uppercase; color:var(--purple);
+  margin-bottom:12px;
+}
+.section-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px; font-weight:600;
+  color:var(--charcoal); line-height:1.1;
+  margin-bottom:14px;
+}
+.section-subtitle {
+  font-size:16px; color:var(--muted);
+  max-width:440px; line-height:1.7;
+  margin-bottom:52px;
+}
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.service-card {
+  background:white; border-radius:24px;
+  padding:28px 24px; cursor:pointer;
+  border:1.5px solid transparent;
+  transition:border-color .25s, transform .25s, box-shadow .25s;
+}
+.service-card:hover {
+  border-color:var(--purple);
+  transform:translateY(-6px);
+  box-shadow:0 20px 48px rgba(107,95,166,.12);
+}
+.service-icon {
+  width:52px; height:52px; border-radius:16px;
+  background:var(--cream); display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px;
+}
+.service-icon svg { width:26px; height:26px; }
+.service-card h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px; font-weight:600;
+  color:var(--charcoal); margin-bottom:8px;
+}
+.service-card p {
+  font-size:13px; color:var(--muted);
+  line-height:1.6; margin-bottom:20px;
+}
+.service-tag {
+  font-size:11px; font-weight:500;
+  color:var(--purple); background:var(--purple-pale);
+  padding:4px 12px; border-radius:100px;
+  display:inline-block;
+}
+
+/* ─── SCREENS SHOWCASE ─── */
+.screens {
+  padding:80px 60px;
+  background:var(--charcoal);
+  overflow:hidden;
+}
+.screens .section-label { color:var(--purple-soft); }
+.screens .section-title { color:white; }
+.screens .section-subtitle { color:rgba(255,255,255,.5); }
+.screens-row {
+  display:flex; gap:20px; align-items:flex-end;
+  margin-top:52px;
+}
+.screen-card {
+  flex:1; background:rgba(255,255,255,.06);
+  border-radius:24px; padding:24px;
+  border:1px solid rgba(255,255,255,.1);
+  transition:background .25s, transform .25s;
+}
+.screen-card:hover {
+  background:rgba(255,255,255,.1);
+  transform:translateY(-6px);
+}
+.screen-number {
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px; font-weight:500;
+  color:var(--purple-soft); letter-spacing:2px;
+  margin-bottom:16px; display:block;
+}
+.screen-phone-mini {
+  width:100%; aspect-ratio:9/16;
+  max-height:260px;
+  background:var(--charcoal-soft);
+  border-radius:18px; overflow:hidden;
+  margin-bottom:20px;
+  display:flex; flex-direction:column;
+}
+.mini-notch {
+  width:40px; height:11px;
+  background:rgba(255,255,255,.15); border-radius:0 0 8px 8px;
+  margin:0 auto;
+}
+.mini-screen { padding:8px; flex:1; }
+.mini-bar {
+  height:8px; border-radius:4px;
+  background:rgba(255,255,255,.12); margin-bottom:6px;
+}
+.mini-bar.short { width:60%; }
+.mini-bar.accent { background:rgba(107,95,166,.5); width:80%; }
+.mini-tile {
+  background:rgba(255,255,255,.07); border-radius:10px;
+  padding:8px; margin-bottom:6px;
+  display:flex; align-items:center; gap:6px;
+}
+.mini-tile-icon {
+  width:20px; height:20px; border-radius:6px;
+  background:rgba(255,255,255,.1); flex-shrink:0;
+}
+.mini-tile-lines { flex:1; }
+.mini-tile-line {
+  height:5px; border-radius:3px;
+  background:rgba(255,255,255,.15); margin-bottom:3px;
+}
+.mini-tile-line.short { width:55%; }
+.mini-cal-row {
+  display:flex; gap:3px; margin-bottom:4px;
+}
+.mini-cal-cell {
+  flex:1; height:16px; border-radius:4px;
+  background:rgba(255,255,255,.08);
+  font-size:6px; color:rgba(255,255,255,.4);
+  display:flex; align-items:center; justify-content:center;
+}
+.mini-cal-cell.today {
+  background:var(--purple); color:white;
+}
+.mini-time-row {
+  display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;
+}
+.mini-time-chip {
+  background:rgba(255,255,255,.08); border-radius:6px;
+  font-size:7px; color:rgba(255,255,255,.4);
+  padding:3px 6px;
+}
+.mini-time-chip.sel { background:var(--purple); color:white; }
+
+.screen-card h4 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px; font-weight:600;
+  color:white; margin-bottom:6px;
+}
+.screen-card p {
+  font-size:13px; color:rgba(255,255,255,.45);
+  line-height:1.6;
+}
+
+/* ─── FEATURES ─── */
+.features {
+  padding:100px 60px;
+}
+.features-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.feature-card {
+  padding:32px; background:white;
+  border-radius:24px;
+  border:1.5px solid transparent;
+  transition:border-color .2s, transform .2s;
+}
+.feature-card:hover {
+  border-color:var(--cream-dark);
+  transform:translateY(-4px);
+}
+.feature-card.accent {
+  background:var(--charcoal); color:white;
+}
+.feature-number {
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px; font-weight:500;
+  color:var(--muted); letter-spacing:2px;
+  margin-bottom:20px;
+}
+.feature-card.accent .feature-number { color:rgba(255,255,255,.4); }
+.feature-card h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px; font-weight:600;
+  color:var(--charcoal); margin-bottom:10px; line-height:1.2;
+}
+.feature-card.accent h3 { color:white; }
+.feature-card p {
+  font-size:14px; color:var(--muted);
+  line-height:1.7;
+}
+.feature-card.accent p { color:rgba(255,255,255,.5); }
+.feature-icon {
+  width:48px; height:48px; border-radius:14px;
+  background:var(--cream); display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px;
+}
+.feature-card.accent .feature-icon { background:rgba(255,255,255,.1); }
+.feature-icon svg { width:22px; height:22px; }
+
+/* ─── REVIEWS ─── */
+.reviews {
+  padding:80px 60px;
+  background:var(--cream-mid);
+}
+.reviews-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:52px;
+}
+.review-card {
+  background:white; border-radius:20px; padding:24px;
+}
+.review-stars {
+  color:var(--warm-tan); font-size:14px;
+  letter-spacing:2px; margin-bottom:14px;
+}
+.review-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px; font-weight:500;
+  color:var(--charcoal); line-height:1.5;
+  margin-bottom:20px;
+  font-style:italic;
+}
+.review-author {
+  display:flex; align-items:center; gap:10px;
+}
+.review-avatar {
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:500;
+}
+.av-a { background:#E8E5F5; color:var(--purple); }
+.av-b { background:#F5E8E5; color:#A06050; }
+.av-c { background:#E5F0E8; color:#507050; }
+.review-name { font-size:13px; font-weight:500; color:var(--charcoal); }
+.review-pet { font-size:11px; color:var(--muted); }
+
+/* ─── CTA ─── */
+.cta-section {
+  padding:100px 60px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.cta-section::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 60%, rgba(107,95,166,.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.cta-section .section-label { text-align:center; margin-bottom:16px; }
+.cta-section h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:58px; font-weight:600;
+  color:var(--charcoal); line-height:1.1;
+  margin-bottom:18px;
+}
+.cta-section h2 em { font-style:italic; color:var(--purple); }
+.cta-section p {
+  font-size:17px; color:var(--muted);
+  max-width:440px; margin:0 auto 40px; line-height:1.7;
+}
+.cta-btns {
+  display:flex; gap:16px; justify-content:center; align-items:center;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding:40px 60px;
+  border-top:1px solid var(--cream-dark);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.footer-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px; font-weight:600;
+  color:var(--charcoal);
+}
+.footer-copy {
+  font-size:13px; color:var(--muted);
+}
+.footer-links {
+  display:flex; gap:24px;
+}
+.footer-links a {
+  font-size:13px; color:var(--muted);
+  text-decoration:none;
+  transition:color .2s;
+}
+.footer-links a:hover { color:var(--charcoal); }
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal {
+  opacity:0; transform:translateY(32px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.1s; }
+.reveal-delay-2 { transition-delay:.2s; }
+.reveal-delay-3 { transition-delay:.3s; }
+.reveal-delay-4 { transition-delay:.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="9" cy="6" rx="3" ry="2.5"/>
+        <ellipse cx="15" cy="6" rx="3" ry="2.5"/>
+        <ellipse cx="5" cy="11" rx="2.5" ry="3"/>
+        <ellipse cx="19" cy="11" rx="2.5" ry="3"/>
+        <path d="M12 10c-3.5 0-6 2.5-6 5 0 2 1.5 3.5 3.5 3.5.7 0 1.4-.2 2-.5l.5-.3.5.3c.6.3 1.3.5 2 .5 2 0 3.5-1.5 3.5-3.5 0-2.5-2.5-5-6-5z"/>
+      </svg>
+    </div>
+    <span class="logo-name">Лапки</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#screens">Приложение</a></li>
+    <li><a href="#features">О нас</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+  </ul>
+  <a href="#cta" class="nav-btn">Записаться</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      Мобильное приложение
+    </div>
+    <h1>Груминг для<br>любимцев<br><em>с заботой</em></h1>
+    <p>Профессиональный уход для животных всех видов. Запишитесь онлайн за одну минуту.</p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-dark">Записаться онлайн</a>
+      <a href="#screens" class="btn-ghost">Смотреть приложение</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">5 000+</span>
+        <span class="stat-label">питомцев</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">4.9 ★</span>
+        <span class="stat-label">рейтинг</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">3 года</span>
+        <span class="stat-label">опыта</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!-- decorative blob -->
+    <div class="blob-bg" style="width:340px;height:340px;top:80px;left:50%;transform:translateX(-30%);"></div>
+
+    <!-- Main phone – Home screen -->
+    <div class="phone phone-main">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-header">
+          <span class="phone-title">Главная</span>
+          <div class="phone-bell">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--charcoal)" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+        </div>
+        <div class="phone-hero-card">
+          <div class="phone-hero-card-text">Красота и здоровье вашего питомца</div>
+          <div class="phone-hero-btn">Записаться</div>
+          <!-- Dog art -->
+          <div class="phone-dog-art">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="40" cy="52" rx="22" ry="18" fill="#D4C4A8"/>
+              <ellipse cx="40" cy="34" rx="16" ry="14" fill="#C8B490"/>
+              <ellipse cx="32" cy="28" rx="6" ry="9" fill="#BEA880" transform="rotate(-15,32,28)"/>
+              <ellipse cx="48" cy="28" rx="6" ry="9" fill="#BEA880" transform="rotate(15,48,28)"/>
+              <circle cx="35" cy="35" r="3" fill="#1B1A2E"/>
+              <circle cx="45" cy="35" r="3" fill="#1B1A2E"/>
+              <circle cx="36" cy="34" r="1" fill="white"/>
+              <circle cx="46" cy="34" r="1" fill="white"/>
+              <ellipse cx="40" cy="40" rx="5" ry="3.5" fill="#A08060"/>
+              <path d="M37 41 Q40 44 43 41" stroke="#1B1A2E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="phone-menu-item">
+          <div class="phone-menu-left">
+            <div class="phone-menu-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <div class="phone-menu-text">Услуги</div>
+              <div class="phone-menu-sub">Стрижка, купание, уход</div>
+            </div>
+          </div>
+          <span class="phone-chevron">›</span>
+        </div>
+        <div class="phone-menu-item">
+          <div class="phone-menu-left">
+            <div class="phone-menu-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--warm-tan)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <div>
+              <div class="phone-menu-text">Наши работы</div>
+              <div class="phone-menu-sub">Галерея до и после</div>
+            </div>
+          </div>
+          <span class="phone-chevron">›</span>
+        </div>
+        <div class="phone-menu-item" style="border-bottom:none">
+          <div class="phone-menu-left">
+            <div class="phone-menu-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B5FA6" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <div class="phone-menu-text">Забота о питомце</div>
+              <div class="phone-menu-sub">Полезные советы</div>
+            </div>
+          </div>
+          <span class="phone-chevron">›</span>
+        </div>
+        <div class="phone-nav">
+          <div class="phone-nav-item">
+            <div class="phone-nav-dot"></div>
+            <span class="phone-nav-label active">Главная</span>
+          </div>
+          <div class="phone-nav-item">
+            <div style="width:4px;height:4px;border-radius:50%;background:var(--muted-light)"></div>
+            <span class="phone-nav-label">Запись</span>
+          </div>
+          <div class="phone-nav-item">
+            <div style="width:4px;height:4px;border-radius:50%;background:var(--muted-light)"></div>
+            <span class="phone-nav-label">Питомцы</span>
+          </div>
+          <div class="phone-nav-item">
+            <div style="width:4px;height:4px;border-radius:50%;background:var(--muted-light)"></div>
+            <span class="phone-nav-label">Профиль</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back phone – Services screen -->
+    <div class="phone phone-back">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-header">
+          <span class="phone-title">Услуги</span>
+        </div>
+        <div class="phone-services-list">
+          <div class="phone-service-row">
+            <div class="phone-service-left">
+              <div class="phone-service-thumb" style="background:#E8DDD0;display:flex;align-items:center;justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 80 80" fill="none"><ellipse cx="40" cy="48" rx="18" ry="14" fill="#C8B490"/><ellipse cx="40" cy="34" rx="13" ry="11" fill="#BEA880"/><circle cx="36" cy="35" r="2.5" fill="#1B1A2E"/><circle cx="44" cy="35" r="2.5" fill="#1B1A2E"/></svg>
+              </div>
+              <div>
+                <div class="phone-service-name">Собаки</div>
+                <div class="phone-service-desc">Стрижка, тримминг</div>
+              </div>
+            </div>
+            <span class="phone-chevron">›</span>
+          </div>
+          <div class="phone-service-row">
+            <div class="phone-service-left">
+              <div class="phone-service-thumb" style="background:#E0E8D8;display:flex;align-items:center;justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 80 80" fill="none"><ellipse cx="40" cy="50" rx="18" ry="14" fill="#B0C090"/><ellipse cx="40" cy="36" rx="14" ry="12" fill="#A0B080"/><ellipse cx="30" cy="25" rx="5" ry="8" fill="#90A070" transform="rotate(-20,30,25)"/><ellipse cx="50" cy="25" rx="5" ry="8" fill="#90A070" transform="rotate(20,50,25)"/><circle cx="36" cy="36" r="2.5" fill="#1B1A2E"/><circle cx="44" cy="36" r="2.5" fill="#1B1A2E"/></svg>
+              </div>
+              <div>
+                <div class="phone-service-name">Кошки</div>
+                <div class="phone-service-desc">Груминг, купание</div>
+              </div>
+            </div>
+            <span class="phone-chevron">›</span>
+          </div>
+          <div class="phone-service-row">
+            <div class="phone-service-left">
+              <div class="phone-service-thumb" style="background:#EDE8E0;display:flex;align-items:center;justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 80 80" fill="none"><ellipse cx="40" cy="50" rx="15" ry="18" fill="#D4C8A8"/><ellipse cx="40" cy="30" rx="14" ry="12" fill="#C8BEA0"/><ellipse cx="31" cy="22" rx="4" ry="10" fill="#C0B898" transform="rotate(-5,31,22)"/><ellipse cx="49" cy="22" rx="4" ry="10" fill="#C0B898" transform="rotate(5,49,22)"/><circle cx="36" cy="32" r="2" fill="#1B1A2E"/><circle cx="44" cy="32" r="2" fill="#1B1A2E"/></svg>
+              </div>
+              <div>
+                <div class="phone-service-name">Кролики</div>
+                <div class="phone-service-desc">Уход за шёрсткой</div>
+              </div>
+            </div>
+            <span class="phone-chevron">›</span>
+          </div>
+          <div class="phone-service-row" style="background:var(--purple-pale);">
+            <div class="phone-service-left">
+              <div class="phone-service-thumb" style="background:var(--purple-pale);border:1px solid rgba(107,95,166,.2);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8" style="display:block;margin:auto"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              </div>
+              <div>
+                <div class="phone-service-name" style="color:var(--purple)">Другие</div>
+                <div class="phone-service-desc">Хорьки, птицы…</div>
+              </div>
+            </div>
+            <span style="color:var(--purple);font-size:10px">›</span>
+          </div>
+        </div>
+        <div style="margin-top:10px;background:var(--charcoal);border-radius:12px;padding:8px;text-align:center;font-size:9px;color:white;font-weight:500;">Посмотреть все услуги</div>
+        <div class="phone-nav" style="margin-top:10px;">
+          <div class="phone-nav-item">
+            <div style="width:4px;height:4px;border-radius:50%;background:var(--muted-light)"></div>
+            <span class="phone-nav-label">Главная</span>
+          </div>
+          <div class="phone-nav-item">
+            <div style="width:4px;height:4px;border-radius:50%;background:var(--muted-light)"></div>
+            <span class="phone-nav-label">Запись</span>
+          </div>
+          <div class="phone-nav-item">
+            <div style="width:4px;height:4px;border-radius:50%;background:var(--muted-light)"></div>
+            <span class="phone-nav-label">Питомцы</span>
+          </div>
+          <div class="phone-nav-item">
+            <div class="phone-nav-dot"></div>
+            <span class="phone-nav-label active">Профиль</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label reveal">Что мы делаем</p>
+  <h2 class="section-title reveal">Наши услуги</h2>
+  <p class="section-subtitle reveal">От стрижки до полного ухода — для собак, кошек и не только</p>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--warm-tan)" stroke-width="1.8">
+          <path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.96-1.45 2.344-2.5"/><path d="M14.267 5.172c0-1.39 1.577-2.493 3.5-2.172 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.96-1.45-2.344-2.5"/><path d="M8 14v.5A3.5 3.5 0 0 0 11.5 18h1a3.5 3.5 0 0 0 3.5-3.5V14"/><path d="M6.5 9.5c1.5.5 3.5 1 5.5 1s4-.5 5.5-1"/>
+        </svg>
+      </div>
+      <h3>Собаки</h3>
+      <p>Стрижка, тримминг, купание и сушка. Работаем со всеми породами.</p>
+      <span class="service-tag">от 1 200 ₽</span>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--warm-tan)" stroke-width="1.8">
+          <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.83-6.42-.43-7 1.4-.58 4.65.26 6.43 2.26C10.65 5.09 11.33 5 12 5z"/>
+          <path d="M8 14v.5a3.5 3.5 0 0 0 7 0V14"/>
+          <path d="M12 14c-3.5 0-6-1.5-6-3.5s2.5-3.5 6-3.5 6 1.5 6 3.5-2.5 3.5-6 3.5z"/>
+        </svg>
+      </div>
+      <h3>Кошки</h3>
+      <p>Деликатный груминг, купание, расчёсывание и уход за когтями.</p>
+      <span class="service-tag">от 900 ₽</span>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--warm-tan)" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"/><path d="M9 9c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M8 7c0-.6.4-1 1-1"/><path d="M16 7c0-.6-.4-1-1-1"/><path d="M12 12v5"/><path d="M9 17h6"/>
+        </svg>
+      </div>
+      <h3>Кролики</h3>
+      <p>Аккуратный уход за шёрсткой, когтями и ушами.</p>
+      <span class="service-tag">от 700 ₽</span>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </div>
+      <h3>Другие</h3>
+      <p>Хорьки, морские свинки, птицы и другие домашние любимцы.</p>
+      <span class="service-tag" style="background:var(--charcoal);color:white">По запросу</span>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section class="screens" id="screens">
+  <p class="section-label reveal">Приложение</p>
+  <h2 class="section-title reveal">Всё в одном месте</h2>
+  <p class="section-subtitle reveal">Запись, профиль питомца и история посещений — прямо в смартфоне</p>
+  <div class="screens-row">
+    <!-- Screen 1: Home -->
+    <div class="screen-card reveal reveal-delay-1">
+      <span class="screen-number">01</span>
+      <div class="screen-phone-mini">
+        <div class="mini-notch"></div>
+        <div class="mini-screen">
+          <div class="mini-bar" style="width:40%;margin-bottom:8px;"></div>
+          <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:8px;margin-bottom:6px;height:60px;position:relative;">
+            <div class="mini-bar short" style="margin-bottom:4px;"></div>
+            <div class="mini-bar" style="width:70%;"></div>
+            <div style="position:absolute;bottom:6px;left:8px;background:rgba(255,255,255,.2);border-radius:5px;padding:2px 8px;font-size:6px;color:rgba(255,255,255,.7);">Записаться</div>
+          </div>
+          <div class="mini-tile"><div class="mini-tile-icon"></div><div class="mini-tile-lines"><div class="mini-tile-line"></div><div class="mini-tile-line short"></div></div></div>
+          <div class="mini-tile"><div class="mini-tile-icon"></div><div class="mini-tile-lines"><div class="mini-tile-line"></div><div class="mini-tile-line short"></div></div></div>
+        </div>
+      </div>
+      <h4>Главная</h4>
+      <p>Быстрый доступ ко всем разделам и акциям</p>
+    </div>
+    <!-- Screen 2: Booking calendar -->
+    <div class="screen-card reveal reveal-delay-2">
+      <span class="screen-number">02</span>
+      <div class="screen-phone-mini">
+        <div class="mini-notch"></div>
+        <div class="mini-screen">
+          <div class="mini-bar" style="width:55%;margin-bottom:10px;"></div>
+          <div style="margin-bottom:8px;">
+            <div class="mini-cal-row" style="margin-bottom:4px;">
+              <div class="mini-cal-cell">Пн</div><div class="mini-cal-cell">Вт</div><div class="mini-cal-cell">Ср</div><div class="mini-cal-cell">Чт</div><div class="mini-cal-cell">Пт</div><div class="mini-cal-cell">Сб</div><div class="mini-cal-cell">Вс</div>
+            </div>
+            <div class="mini-cal-row"><div class="mini-cal-cell">1</div><div class="mini-cal-cell">2</div><div class="mini-cal-cell">3</div><div class="mini-cal-cell">4</div><div class="mini-cal-cell">5</div><div class="mini-cal-cell">6</div><div class="mini-cal-cell">7</div></div>
+            <div class="mini-cal-row"><div class="mini-cal-cell">8</div><div class="mini-cal-cell">9</div><div class="mini-cal-cell">10</div><div class="mini-cal-cell today">11</div><div class="mini-cal-cell">12</div><div class="mini-cal-cell">13</div><div class="mini-cal-cell">14</div></div>
+          </div>
+          <div class="mini-bar short" style="margin-bottom:6px;"></div>
+          <div class="mini-time-row">
+            <div class="mini-time-chip">9:00</div><div class="mini-time-chip">10:00</div><div class="mini-time-chip sel">11:00</div><div class="mini-time-chip">12:00</div><div class="mini-time-chip">13:00</div>
+          </div>
+        </div>
+      </div>
+      <h4>Онлайн-запись</h4>
+      <p>Выберите дату и время в пару касаний</p>
+    </div>
+    <!-- Screen 3: Pet profile -->
+    <div class="screen-card reveal reveal-delay-3">
+      <span class="screen-number">03</span>
+      <div class="screen-phone-mini">
+        <div class="mini-notch"></div>
+        <div class="mini-screen">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+            <div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);"></div>
+            <div><div class="mini-bar" style="width:50px;margin-bottom:3px;height:6px;"></div><div class="mini-bar short" style="height:4px;width:36px;"></div></div>
+          </div>
+          <div class="mini-tile" style="background:rgba(255,255,255,.1);"><div class="mini-tile-icon"></div><div class="mini-tile-lines"><div class="mini-tile-line"></div><div class="mini-tile-line short"></div></div></div>
+          <div class="mini-tile" style="background:rgba(255,255,255,.1);"><div class="mini-tile-icon"></div><div class="mini-tile-lines"><div class="mini-tile-line"></div><div class="mini-tile-line short"></div></div></div>
+          <div class="mini-tile" style="background:rgba(255,255,255,.1);"><div class="mini-tile-icon"></div><div class="mini-tile-lines"><div class="mini-tile-line"></div><div class="mini-tile-line short"></div></div></div>
+        </div>
+      </div>
+      <h4>Профиль питомца</h4>
+      <p>История визитов, рекомендации и заметки груммера</p>
+    </div>
+    <!-- Screen 4: Gallery -->
+    <div class="screen-card reveal reveal-delay-4">
+      <span class="screen-number">04</span>
+      <div class="screen-phone-mini">
+        <div class="mini-notch"></div>
+        <div class="mini-screen">
+          <div class="mini-bar" style="width:45%;margin-bottom:10px;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+            <div style="background:rgba(255,255,255,.12);border-radius:8px;aspect-ratio:1;"></div>
+            <div style="background:rgba(107,95,166,.3);border-radius:8px;aspect-ratio:1;"></div>
+            <div style="background:rgba(255,255,255,.08);border-radius:8px;aspect-ratio:1;"></div>
+            <div style="background:rgba(107,95,166,.2);border-radius:8px;aspect-ratio:1;"></div>
+          </div>
+          <div style="margin-top:6px;text-align:center;font-size:7px;color:rgba(255,255,255,.4);">Смотреть все</div>
+        </div>
+      </div>
+      <h4>Наши работы</h4>
+      <p>Галерея фото до и после для каждого питомца</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="section-label reveal">Почему мы</p>
+  <h2 class="section-title reveal" style="margin-bottom:48px;">Забота, технологии<br>и опыт</h2>
+  <div class="features-grid">
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <p class="feature-number">01</p>
+      <h3>Безопасность и забота</h3>
+      <p>Все мастера сертифицированы. Используем только гипоаллергенные шампуни и профессиональные инструменты.</p>
+    </div>
+    <div class="feature-card accent reveal reveal-delay-2">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <p class="feature-number">02</p>
+      <h3>Запись онлайн за 1 минуту</h3>
+      <p>Выберите услугу, дату и время прямо в приложении — без звонков и ожидания.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--warm-tan)" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <p class="feature-number">03</p>
+      <h3>Личный мастер для питомца</h3>
+      <p>История визитов сохраняется. Ваш мастер знает предпочтения и особенности вашего питомца.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.06-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <p class="feature-number">04</p>
+      <h3>Уведомления и напоминания</h3>
+      <p>Напомним о предстоящем визите и пришлём фото результата сразу после сеанса.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--warm-tan)" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p class="feature-number">05</p>
+      <h3>Рейтинг 4.9 из 5</h3>
+      <p>Тысячи довольных клиентов и их питомцев. Читайте отзывы прямо в приложении.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <p class="feature-number">06</p>
+      <h3>Удобный график работы</h3>
+      <p>Работаем ежедневно с 9:00 до 20:00. Экспресс-запись в день обращения.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <p class="section-label reveal">Отзывы</p>
+  <h2 class="section-title reveal">Что говорят<br>наши клиенты</h2>
+  <div class="reviews-grid">
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Мой пудель Феликс теперь ходит на груминг только сюда. Мастера работают аккуратно, результат всегда отличный.»</p>
+      <div class="review-author">
+        <div class="review-avatar av-a">АС</div>
+        <div>
+          <div class="review-name">Анна Соколова</div>
+          <div class="review-pet">Феликс, пудель</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Записалась через приложение за две минуты. Очень удобно — пришло напоминание, а после сеанса прислали фото.»</p>
+      <div class="review-author">
+        <div class="review-avatar av-b">МК</div>
+        <div>
+          <div class="review-name">Мария Кузнецова</div>
+          <div class="review-pet">Мурчик, кот</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Привели кролика впервые, очень боялись. Мастер был невероятно терпелив и бережен. Обязательно придём снова.»</p>
+      <div class="review-author">
+        <div class="review-avatar av-c">ДП</div>
+        <div>
+          <div class="review-name">Дмитрий Попов</div>
+          <div class="review-pet">Снежок, кролик</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <p class="section-label reveal">Начать</p>
+  <h2 class="reveal">Запишитесь<br>прямо <em>сейчас</em></h2>
+  <p class="reveal">Первый визит — скидка 10%. Запись занимает меньше минуты.</p>
+  <div class="cta-btns reveal">
+    <a href="#" class="btn-dark" style="font-size:15px;padding:16px 36px;">Записаться онлайн</a>
+    <a href="#" class="btn-ghost" style="font-size:15px;padding:16px 28px;">Скачать приложение</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Лапки</div>
+  <div class="footer-links">
+    <a href="#">Услуги</a>
+    <a href="#">О нас</a>
+    <a href="#">Отзывы</a>
+    <a href="#">Контакты</a>
+  </div>
+  <div class="footer-copy">© 2024 Лапки. Все права защищены.</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
